@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AEM Enersol Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="view-signin" class="signin-screen">
+    <div class="signin-card">
+      <div class="signin-card-header">Sign in to your dashboard</div>
+      <div class="signin-card-body">
+        <div id="signin-error" class="alert-danger" hidden></div>
+
+        <form id="signin-form">
+          <div class="form-group">
+            <input type="text" id="username" name="username" placeholder="Username" autocomplete="username" required />
+          </div>
+
+          <div class="form-group">
+            <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required />
+          </div>
+
+          <button type="submit" id="signin-button" disabled>SIGN IN</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-dashboard" class="dashboard-screen" hidden>
+    <nav class="navbar">
+      <span class="navbar-title">Dashboard</span>
+      <a href="#" id="signout-link" class="signout-link">&#10148; Sign Out</a>
+    </nav>
+
+    <main class="dashboard-content">
+      <div id="dashboard-error" class="alert-danger" hidden></div>
+      <div id="dashboard-info" class="alert-info" hidden></div>
+
+      <h2>Overview</h2>
+      <div class="cards-row">
+        <div class="card">
+          <div class="card-header">Card Title</div>
+          <div class="card-body">
+            <canvas id="donut-chart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">Card Title</div>
+          <div class="card-body">
+            <canvas id="bar-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <h2>User List</h2>
+      <table class="user-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>User Name</th>
+          </tr>
+        </thead>
+        <tbody id="user-table-body"></tbody>
+      </table>
+    </main>
+  </section>
+
+  <script src="../../node_modules/chart.js/dist/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
